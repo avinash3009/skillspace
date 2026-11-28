@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff7ee">
+  <meta name="description" content="A calm, focused workspace for tracking skills, learning goals, and study streaks.">
+  <title>Skillspace — Your learning dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <section class="login-screen" id="login-screen" aria-labelledby="login-title">
+    <div class="login-brand">
+      <a class="brand" href="#" aria-label="Skillspace">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M7 23.5 13.2 17l4.2 4.1L26 11.5" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 11.5H26V18" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span>skillspace<span class="brand-dot">.</span></span>
+      </a>
+      <span class="login-brand-caption">A workspace for what you're learning.</span>
+    </div>
+    <div class="login-pitch">
+      <span class="section-kicker">LEARN WITH INTENTION</span>
+      <h2>Make your progress<br>easy to see.</h2>
+      <p>Keep your skills, study sessions, and next milestones together in one simple workspace.</p>
+      <div class="login-skill-tags" aria-label="Example skills">
+        <span>Java</span><span>Python</span><span>HTML</span><span>CSS</span><span>SQL</span>
+      </div>
+    </div>
+    <div class="login-card">
+      <div class="login-mark" aria-hidden="true">S</div>
+      <div class="section-kicker">YOUR LEARNING WORKSPACE</div>
+      <h1 id="login-title">Welcome back</h1>
+      <p class="login-description">Enter your name to open your personal skill tracker.</p>
+      <form id="login-form">
+        <label class="form-label" for="login-name">Your name</label>
+        <input class="form-input" id="login-name" name="name" type="text" autocomplete="name" maxlength="40" placeholder="e.g. Alex" required>
+        <button class="button button-primary login-submit" type="submit">Continue to dashboard <span aria-hidden="true">→</span></button>
+        <p class="login-message" id="login-message" role="status" aria-live="polite"></p>
+      </form>
+      <div class="local-note"><span class="local-note-dot"></span><span>This is a local profile, not an online account. Your data stays in this browser.</span></div>
+    </div>
+    <footer class="login-footer"><span>SKILLSPACE</span><span>Build your skills at your own pace.</span></footer>
+  </section>
+
+  <div class="app-shell" id="app-shell" hidden>
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#overview" aria-label="Skillspace home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M7 23.5 13.2 17l4.2 4.1L26 11.5" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 11.5H26V18" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span>skillspace<span class="brand-dot">.</span></span>
+      </a>
+
+      <div class="sidebar-label">TRACKER</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#overview">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
+          <span>Overview</span>
+        </a>
+        <a class="nav-link" href="#skills">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 20.5 8v8L12 20.5 3.5 16V8L12 3.5Z"/><path d="m8 10 2.2 2L8 14m4.5 0H16"/></svg>
+          <span>My skills</span><span class="nav-count" id="skill-nav-count">0</span>
+        </a> 
+        <a class="nav-link" href="#roadmap">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5h14M5 12h14M5 18.5h14"/><circle cx="8" cy="5.5" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="10" cy="18.5" r="2"/></svg>
+          <span>Roadmap</span>
+        </a>
+        <a class="nav-link" href="#activity">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="16" rx="2"/><path d="M7.5 2.8v3.4m9-3.4v3.4m-13 3.8h17"/><path d="M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01"/></svg>
+          <span>Activity</span>
+        </a>
+        <a class="nav-link" href="#analytics">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5V12m5.3 7.5V5m5.4 14.5v-9m5.3 9V8"/></svg>
+          <span>Analytics</span>
+        </a>
+        <a class="nav-link" href="#achievements">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4Zm0 2H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4m-4 3v4m-4 0h8"/></svg>
+          <span>Achievements</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-label tools-label">TOOLS</div>
+      <button class="nav-link nav-button" id="sidebar-timer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8.5"/><path d="M12 8v5l3 2M9 2.5h6m-3 0v2"/></svg>
+        <span>Focus timer</span><span class="live-dot"></span>
+      </button>
+
+      <div class="sidebar-spacer"></div>
+      <div class="profile">
+        <div class="avatar" id="profile-avatar">S</div>
+        <div class="profile-copy"><strong id="profile-name">My workspace</strong><span>Local profile</span></div>
+        <button class="icon-button profile-menu" id="sign-out" aria-label="Sign out" title="Sign out">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5m5 5H3m8-9h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="mobile-menu" aria-label="Open navigation menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <div class="breadcrumb"><span>Workspace</span><span class="breadcrumb-slash">/</span><strong>Overview</strong></div>
+        <div class="topbar-actions">
+          <span class="today-label" id="today-label"></span>
+          <button class="icon-button theme-toggle" id="theme-toggle" aria-label="Switch to dark theme" title="Switch theme">
+            <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+            <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.4A8.3 8.3 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z"/></svg>
+          </button>
+          <button class="icon-button notification-button" aria-label="Notifications">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12h4"/></svg>
+            <span class="notification-dot"></span>
+          </button>
+        </div>
+      </header>
+
+      <div class="page-content">
+        <section class="welcome-row" id="overview">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span> A LITTLE BETTER EVERY DAY</div>
+            <h1>My learning board</h1>
+            <p class="welcome-subtitle">Pick one small thing to work on today. The rest can wait.</p>
+          </div>
+          <button class="button button-primary" id="start-session">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5-10-6.5Z"/></svg>
+            Start focus session
+          </button>
+        </section>
+
+        <section class="stats-grid" aria-label="Learning overview">
+          <article class="stat-card">
+            <div class="stat-top"><span class="stat-icon icon-lilac"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 20.5 8v8L12 20.5 3.5 16V8L12 3.5Z"/><path d="m8 10 2.2 2L8 14m4.5 0H16"/></svg></span></div>
+            <div class="stat-value" id="stat-skills">0</div><div class="stat-label">Skills tracked</div>
+            <div class="stat-foot"><span id="stat-skills-foot">In your learning list</span></div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span class="stat-icon icon-peach"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg></span></div>
+            <div class="stat-value"><span id="stat-hours">0</span><small>h</small></div><div class="stat-label">Time studied</div>
+            <div class="stat-foot"><span>Logged from completed focus sessions</span></div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span class="stat-icon icon-mint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></div>
+            <div class="stat-value" id="stat-goals">0</div><div class="stat-label">Goals completed</div>
+            <div class="stat-foot"><span id="goal-progress-label">0 of 0 milestones</span></div>
+          </article>
+          <article class="stat-card streak-card">
+            <div class="stat-top"><span class="stat-icon icon-yellow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2.8c.7 4.1-2.6 5-1.3 8.2.6 1.5 1.9 1.8 2.8.7.7-.8.8-1.8.5-2.8 2.5 1.8 4 4.4 4 7.3a7.5 7.5 0 0 1-15 0c0-3.7 2.1-6.2 5.5-9.2-.2 2.8.7 3.8 1.6 3.9 1.5-2.2 1.9-4.9 1.9-8.1Z"/></svg></span></div>
+            <div class="stat-value"><span id="stat-streak">0</span><small> days</small></div><div class="stat-label">Current streak</div>
+            <div class="stat-foot"><span id="streak-foot">Consecutive days with a study session</span></div>
+          </article>
+        </section>
+
+        <div class="dashboard-grid">
+          <section class="panel skills-panel" id="skills">
+            <div class="panel-heading">
+              <div><div class="section-kicker">YOUR LEARNING LIST</div><h2>My skills <span class="heading-count" id="skills-count">0</span></h2></div>
+              <button class="button button-subtle" id="add-skill-open"><span class="plus">+</span> Add skill</button>
+            </div>
+            <div class="skills-list" id="skills-list" aria-live="polite"></div>
+            <div class="panel-footer">
+              <span id="skills-footer-label">Progress is yours to update.</span>
+              <a href="#skills" class="text-link" id="view-all-skills">View all <span>→</span></a>
+            </div>
+          </section>
+
+          <section class="panel focus-panel" id="focus">
+            <div class="panel-heading focus-heading">
+              <div><div class="section-kicker">STUDY SESSION</div><h2>Focus timer</h2></div>
+              <span class="focus-tag"><span></span> POMODORO</span>
+            </div>
+            <div class="timer-wrap">
+              <svg class="timer-ring" viewBox="0 0 220 220" role="img" aria-label="Focus timer">
+                <circle class="timer-track" cx="110" cy="110" r="96"></circle>
+                <circle class="timer-progress" id="timer-progress" cx="110" cy="110" r="96"></circle>
+              </svg>
+              <div class="timer-center"><span class="timer-mode" id="timer-mode">FOCUS SESSION</span><strong id="timer-display">25:00</strong><span class="timer-caption" id="timer-caption">25 min focus · 5 min break</span></div>
+            </div>
+            <div class="timer-controls">
+              <button class="button button-primary timer-start" id="timer-start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5-10-6.5Z"/></svg> Start focus</button>
+              <button class="icon-button timer-reset" id="timer-reset" aria-label="Reset timer" title="Reset timer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.3-5.8L3.5 8.5"/><path d="M3.5 4.5v4h4"/></svg></button>
+            </div>
+            <div class="timer-note">A 5-minute break follows each completed session</div>
+          </section>
+
+          <section class="panel roadmap-panel" id="roadmap">
+            <div class="panel-heading">
+              <div><div class="section-kicker">PLAN WHAT'S NEXT</div><h2>Learning roadmap</h2></div>
+              <button class="icon-button more-button" id="add-roadmap-open" aria-label="Add roadmap milestone" title="Add milestone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m-7-7h14"/></svg></button>
+            </div>
+            <div class="roadmap-list" id="roadmap-list" aria-live="polite"></div>
+            <div class="roadmap-bottom"><span class="roadmap-progress"><i id="roadmap-progress-fill"></i></span><span id="roadmap-progress-label">0% complete</span></div>
+          </section>
+
+          <section class="panel activity-panel" id="activity">
+            <div class="panel-heading activity-heading">
+              <div><div class="section-kicker">STUDY HISTORY</div><h2>Activity</h2></div>
+              <label class="select-wrap"><select id="activity-year" aria-label="Activity year"></select><span class="select-chevron">⌄</span></label>
+            </div>
+            <div class="activity-summary"><strong id="activity-total">0</strong><span>learning sessions in the last year</span><span class="activity-legend"><i></i> Less <b></b><b></b><b></b><b></b> More</span></div>
+            <div class="calendar-scroll"><div class="calendar-months" id="calendar-months" aria-hidden="true"></div><div class="calendar-content"><div class="calendar-weekdays" aria-hidden="true"><span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span><span>Sun</span></div><div class="activity-grid" id="activity-grid" role="img" aria-label="Learning activity over the past year"></div></div></div>
+            <div class="activity-footer"><span>Activity is recorded when a focus session is completed.</span><a href="#analytics" class="text-link">View analytics <span>→</span></a></div>
+          </section>
+
+          <section class="panel analytics-panel" id="analytics">
+            <div class="panel-heading">
+              <div><div class="section-kicker">TIME SPENT STUDYING</div><h2>Learning activity</h2></div>
+              <label class="select-wrap"><select id="analytics-period" aria-label="Analytics period"><option value="week">This week</option><option value="month">This month</option></select><span class="select-chevron">⌄</span></label>
+            </div>
+            <div class="chart-summary"><strong id="chart-total">0h</strong><span><i class="trend-arrow">↗</i> <b id="chart-change">0%</b> <span>vs. previous period</span></span></div>
+            <div class="chart-wrap"><div class="chart-y-labels" id="chart-y-labels"><span>5h</span><span>4h</span><span>3h</span><span>2h</span><span>1h</span><span>0</span></div><div class="bar-chart" id="bar-chart" role="img" aria-label="Learning hours chart"></div></div>
+            <div class="chart-legend"><span><i class="legend-current"></i> This period</span><span><i class="legend-previous"></i> Previous period</span></div>
+          </section>
+
+          <section class="panel achievements-panel" id="achievements">
+            <div class="panel-heading">
+              <div><div class="section-kicker">OPTIONAL MILESTONES</div><h2>Achievements</h2></div>
+              <span class="achievement-total" id="achievement-total">0 / 4 earned</span>
+            </div>
+            <div class="achievement-grid" id="achievement-grid"></div>
+          </section>
+        </div>
+        <footer class="page-footer"><span>Skillspace</span><span>Your learning data stays in this browser.</span></footer>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="skill-modal" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="skill-modal-title">
+      <button class="icon-button modal-close" data-close-modal aria-label="Close dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      <div class="modal-icon">✳</div><div class="section-kicker">YOUR NEXT CHAPTER</div><h2 id="skill-modal-title">Add a skill</h2><p class="modal-description">Choose what you're learning and set a goal to work toward.</p>
+      <form id="skill-form">
+        <label class="form-label" for="skill-name">Skill name</label><input class="form-input" id="skill-name" name="name" maxlength="32" placeholder="e.g. JavaScript" required>
+        <label class="form-label" for="skill-category">Category</label><select class="form-input" id="skill-category" name="category"><option>Development</option><option>Design</option><option>Data</option><option>Languages</option><option>Other</option></select>
+        <label class="form-label" for="skill-progress">Current progress <span id="skill-progress-value">0%</span></label><input class="range-input" id="skill-progress" name="progress" type="range" min="0" max="100" step="5" value="0">
+        <div class="modal-actions"><button class="button button-subtle" type="button" data-close-modal>Cancel</button><button class="button button-primary" type="submit">Add skill <span>→</span></button></div>
+      </form>
+    </section>
+  </div>
+  <div class="modal-backdrop" id="roadmap-modal" hidden>
+    <section class="modal modal-small" role="dialog" aria-modal="true" aria-labelledby="roadmap-modal-title">
+      <button class="icon-button modal-close" data-close-modal aria-label="Close dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      <div class="modal-icon roadmap-modal-icon">↗</div><div class="section-kicker">PLAN YOUR PROGRESS</div><h2 id="roadmap-modal-title">Add a milestone</h2><p class="modal-description">Break your learning goal into a small next step.</p>
+      <form id="roadmap-form"><label class="form-label" for="roadmap-title">Milestone</label><input class="form-input" id="roadmap-title" name="title" maxlength="60" placeholder="e.g. Build my first project" required><label class="form-label" for="roadmap-skill">Related skill</label><select class="form-input" id="roadmap-skill" name="skill"></select><div class="modal-actions"><button class="button button-subtle" type="button" data-close-modal>Cancel</button><button class="button button-primary" type="submit">Add milestone <span>→</span></button></div></form>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
